@@ -1,0 +1,161 @@
+{
+  "extDesc": {
+    "message": "零后端 Gemini Auto 侧边栏：原生支持网页、PDF 与 YouTube 问答，按标签页保留本地记录，关页或超时自动清理远程对话。"
+  },
+  "actionTitle": {
+    "message": "打开 G Bar (Alt+G)"
+  },
+  "toggleCmdDesc": {
+    "message": "切换 G Bar 侧边栏"
+  },
+  "menuSummarizePage": {
+    "message": "总结当前页"
+  },
+  "loginPrompt": {
+    "message": "请先在浏览器中登录 Gemini"
+  },
+  "btnLogin": {
+    "message": "去登录"
+  },
+  "btnRetry": {
+    "message": "重试"
+  },
+  "inputPlaceholder": {
+    "message": "问点什么"
+  },
+  "includePageLabel": {
+    "message": "附带当前页"
+  },
+  "includePageTitle": {
+    "message": "提问时附带当前标签页内容；取消勾选即可作为纯聊天窗口使用"
+  },
+  "btnSend": {
+    "message": "发送"
+  },
+  "btnStop": {
+    "message": "停止"
+  },
+  "summarizePrompt": {
+    "message": "请用中文简洁总结当前内容的核心要点，结构清晰、重点突出。"
+  },
+  "youtubeSummarizePrompt": {
+    "message": "请用中文简洁总结这个视频的核心要点，结构清晰、重点突出。"
+  },
+  "displaySummarizePage": {
+    "message": "总结当前页"
+  },
+  "displaySummarizeVideo": {
+    "message": "总结当前视频"
+  },
+  "btnCopy": {
+    "message": "复制"
+  },
+  "btnCopied": {
+    "message": "已复制"
+  },
+  "connectFailed": {
+    "message": "连接 Gemini 失败"
+  },
+  "errNoActiveTab": {
+    "message": "未找到当前激活标签页"
+  },
+  "noUrl": {
+    "message": "无网址"
+  },
+  "errBuiltinPage": {
+    "message": "当前为浏览器内置页面（$1），不支持读取内容；请切换到普通网页，或取消勾选「附带当前页」直接提问。"
+  },
+  "errReadPage": {
+    "message": "无法读取当前页面内容（如为本地文件，请在 chrome://extensions 中开启「允许访问文件网址」）：$1"
+  },
+  "errEmptyPage": {
+    "message": "当前页面未提取到可读文本内容"
+  },
+  "thinkingTitle": {
+    "message": "思考过程"
+  },
+  "errorPrefix": {
+    "message": "[错误] "
+  },
+  "errReadTabPrefix": {
+    "message": "读取当前标签页失败：$1"
+  },
+  "metaYoutubeLinked": {
+    "message": "已关联 YouTube 视频"
+  },
+  "metaPageReadMs": {
+    "message": "已读取当前页 ($1ms)"
+  },
+  "metaPageAttached": {
+    "message": "已附带当前页上下文"
+  },
+  "fileTypeImage": {
+    "message": "图片"
+  },
+  "metaUploadingFile": {
+    "message": "正在上传 $1..."
+  },
+  "metaFileAttached": {
+    "message": "已附带 $1 ($2)"
+  },
+  "metaFirstToken": {
+    "message": "首字 $1s"
+  },
+  "metaTotalTime": {
+    "message": "总计 $1s"
+  },
+  "ctxVideoUrl": {
+    "message": "视频链接：$1"
+  },
+  "ctxVideoTitle": {
+    "message": "视频标题：$1"
+  },
+  "ctxWebTitle": {
+    "message": "网页标题：$1"
+  },
+  "ctxWebUrl": {
+    "message": "网页链接：$1"
+  },
+  "ctxWebHeader": {
+    "message": "[当前网页内容]"
+  },
+  "ctxRoleUser": {
+    "message": "用户"
+  },
+  "ctxRoleAssistant": {
+    "message": "助手"
+  },
+  "ctxPrevChatHeader": {
+    "message": "[此前对话]"
+  },
+  "ctxCurrentQuestion": {
+    "message": "当前问题：$1"
+  },
+  "errGeminiAccess": {
+    "message": "无法访问 Gemini（HTTP $1）"
+  },
+  "errNotLoggedIn": {
+    "message": "未检测到 Gemini 登录状态，请先登录 gemini.google.com"
+  },
+  "errDeleteRemote": {
+    "message": "删除远程对话失败（HTTP $1）"
+  },
+  "errGeminiRequest": {
+    "message": "Gemini 请求失败（HTTP $1）"
+  },
+  "errSessionExpired": {
+    "message": "Gemini 登录已过期，请刷新或重新登录 gemini.google.com"
+  },
+  "errEmptyResponse": {
+    "message": "Gemini 未返回内容（可能登录态失效，请重试）"
+  },
+  "errFileTooLarge": {
+    "message": "文件过大（$1 MB，上限 50 MB）"
+  },
+  "errFetchFile": {
+    "message": "获取文件失败（HTTP $1）"
+  },
+  "errUploadFile": {
+    "message": "上传文件到 Gemini 失败（HTTP $1）"
+  }
+}

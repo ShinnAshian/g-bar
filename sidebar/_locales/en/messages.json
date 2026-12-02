@@ -1,0 +1,161 @@
+{
+  "extDesc": {
+    "message": "Zero-backend Gemini Auto sidebar: native webpage, PDF & YouTube Q&A, per-tab local history, and automatic remote chat cleanup."
+  },
+  "actionTitle": {
+    "message": "Open G Bar (Alt+G)"
+  },
+  "toggleCmdDesc": {
+    "message": "Toggle G Bar"
+  },
+  "menuSummarizePage": {
+    "message": "Summarize current page"
+  },
+  "loginPrompt": {
+    "message": "Please sign in to Gemini in your browser"
+  },
+  "btnLogin": {
+    "message": "Sign in"
+  },
+  "btnRetry": {
+    "message": "Retry"
+  },
+  "inputPlaceholder": {
+    "message": "Ask anything"
+  },
+  "includePageLabel": {
+    "message": "Include page"
+  },
+  "includePageTitle": {
+    "message": "Attach current tab content when asking; uncheck for plain chat"
+  },
+  "btnSend": {
+    "message": "Send"
+  },
+  "btnStop": {
+    "message": "Stop"
+  },
+  "summarizePrompt": {
+    "message": "Concisely summarize the key points of this page or document in English, with clear structure and highlights."
+  },
+  "youtubeSummarizePrompt": {
+    "message": "Concisely summarize the key points of this video in English, with clear structure and highlights."
+  },
+  "displaySummarizePage": {
+    "message": "Summarize this page"
+  },
+  "displaySummarizeVideo": {
+    "message": "Summarize this video"
+  },
+  "btnCopy": {
+    "message": "Copy"
+  },
+  "btnCopied": {
+    "message": "Copied"
+  },
+  "connectFailed": {
+    "message": "Failed to connect to Gemini"
+  },
+  "errNoActiveTab": {
+    "message": "No active tab found"
+  },
+  "noUrl": {
+    "message": "no URL"
+  },
+  "errBuiltinPage": {
+    "message": "Browser internal page ($1) cannot be read. Switch to a regular webpage or uncheck \"Include page\"."
+  },
+  "errReadPage": {
+    "message": "Unable to read page content (for local files, enable \"Allow access to file URLs\" in chrome://extensions): $1"
+  },
+  "errEmptyPage": {
+    "message": "No readable text found on this page"
+  },
+  "thinkingTitle": {
+    "message": "Thinking"
+  },
+  "errorPrefix": {
+    "message": "[Error] "
+  },
+  "errReadTabPrefix": {
+    "message": "Failed to read current tab: $1"
+  },
+  "metaYoutubeLinked": {
+    "message": "YouTube video linked"
+  },
+  "metaPageReadMs": {
+    "message": "Page read ($1ms)"
+  },
+  "metaPageAttached": {
+    "message": "Page context attached"
+  },
+  "fileTypeImage": {
+    "message": "image"
+  },
+  "metaUploadingFile": {
+    "message": "Uploading $1..."
+  },
+  "metaFileAttached": {
+    "message": "$1 attached ($2)"
+  },
+  "metaFirstToken": {
+    "message": "TTFT $1s"
+  },
+  "metaTotalTime": {
+    "message": "Total $1s"
+  },
+  "ctxVideoUrl": {
+    "message": "Video URL: $1"
+  },
+  "ctxVideoTitle": {
+    "message": "Video title: $1"
+  },
+  "ctxWebTitle": {
+    "message": "Page title: $1"
+  },
+  "ctxWebUrl": {
+    "message": "Page URL: $1"
+  },
+  "ctxWebHeader": {
+    "message": "[Current Webpage Content]"
+  },
+  "ctxRoleUser": {
+    "message": "User"
+  },
+  "ctxRoleAssistant": {
+    "message": "Assistant"
+  },
+  "ctxPrevChatHeader": {
+    "message": "[Previous Conversation]"
+  },
+  "ctxCurrentQuestion": {
+    "message": "Current question: $1"
+  },
+  "errGeminiAccess": {
+    "message": "Unable to access Gemini (HTTP $1)"
+  },
+  "errNotLoggedIn": {
+    "message": "Gemini sign-in not detected. Please sign in at gemini.google.com"
+  },
+  "errDeleteRemote": {
+    "message": "Failed to delete remote chat (HTTP $1)"
+  },
+  "errGeminiRequest": {
+    "message": "Gemini request failed (HTTP $1)"
+  },
+  "errSessionExpired": {
+    "message": "Gemini session expired. Please refresh or sign in again at gemini.google.com"
+  },
+  "errEmptyResponse": {
+    "message": "Gemini returned no content (session may have expired, please retry)"
+  },
+  "errFileTooLarge": {
+    "message": "File is too large ($1 MB; max 50 MB)"
+  },
+  "errFetchFile": {
+    "message": "Failed to fetch file (HTTP $1)"
+  },
+  "errUploadFile": {
+    "message": "Failed to upload file to Gemini (HTTP $1)"
+  }
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>G Bar</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-hover: #ebebee;
+      --fg: #181818;
+      --fg-muted: #6a6a6a;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --danger: #d93025;
+      font-family: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1c1c1f;
+        --surface-hover: #27272a;
+        --fg: #f5f5f7;
+        --fg-muted: #9a9aa0;
+        --accent: #0a84ff;
+        --accent-hover: #409cff;
+        --danger: #ff453a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Toggles */
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--fg-muted);
+      user-select: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .toggle:hover { color: var(--fg); }
+    .toggle input[type="checkbox"] {
+      margin: 0;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    button {
+      border: none;
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    button:hover:not(:disabled) { background: var(--surface-hover); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button.primary { background: var(--accent); color: #ffffff; }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button.danger { background: var(--danger); color: #ffffff; }
+    button:disabled { opacity: 0.45; cursor: default; }
+
+    /* Auth banner: shown only when logged out or unreachable */
+    .banner {
+      margin: 12px 16px 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .banner[hidden] { display: none; }
+    .banner-actions { display: flex; gap: 8px; flex: none; }
+    .banner-actions button { padding: 4px 12px; border-radius: 8px; }
+
+    /* Chat area: assistant text sits directly on canvas (no box-in-box) */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .msg { word-break: break-word; }
+    .msg.user {
+      background: var(--surface);
+      padding: 12px 16px;
+      border-radius: 16px;
+      align-self: flex-end;
+      max-width: 88%;
+      white-space: pre-wrap;
+    }
+    .msg.assistant {
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Markdown typography */
+    .md p { margin: 0 0 12px; }
+    .md p:last-child { margin-bottom: 0; }
+    .md h1 { margin: 16px 0 8px; font-size: 18px; font-weight: 600; line-height: 1.35; }
+    .md h2 { margin: 16px 0 8px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .md h3 { margin: 12px 0 4px; font-size: 14px; font-weight: 600; line-height: 1.45; }
+    .md h1:first-child, .md h2:first-child, .md h3:first-child { margin-top: 0; }
+    .md ul, .md ol { margin: 8px 0 12px; padding-left: 20px; }
+    .md li { margin: 4px 0; }
+    .md code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      padding: 0 4px;
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .md pre {
+      position: relative;
+      margin: 12px 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      overflow-x: auto;
+    }
+    .md pre code {
+      padding: 0;
+      background: none;
+      display: block;
+      white-space: pre;
+      line-height: 1.5;
+    }
+    /* Intent-based secondary action: copy button appears on hover/focus */
+    .md .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 12px;
+      line-height: 16px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+    .md pre:hover .copy-btn,
+    .md pre:focus-within .copy-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .md .copy-btn:hover { color: var(--fg); background: var(--bg); }
+    .md a { color: var(--accent); text-decoration: none; }
+    .md a:hover { text-decoration: underline; }
+    .md hr { border: none; border-top: 1px solid var(--surface-hover); margin: 12px 0; }
+
+    .meta {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+    details.think {
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--fg-muted);
+    }
+    details.think summary { cursor: pointer; user-select: none; }
+    details.think pre {
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+      padding-left: 12px;
+      border-left: 2px solid var(--surface-hover);
+      font-family: inherit;
+    }
+
+    /* Unified composer: single rounded surface, no border-top or double-boxed textarea */
+    footer {
+      padding: 8px 16px 16px;
+    }
+    .composer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 12px 12px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      transition: box-shadow 0.15s ease;
+    }
+    .composer:focus-within {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    textarea {
+      width: 100%;
+      resize: none;
+      min-height: 44px;
+      max-height: 140px;
+      padding: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--fg);
+      font: inherit;
+      line-height: 1.5;
+    }
+    textarea::placeholder { color: var(--fg-muted); }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loginBanner" class="banner" hidden>
+    <span id="bannerText" data-i18n="loginPrompt">Please sign in to Gemini in your browser</span>
+    <div class="banner-actions">
+      <button id="btnLogin" class="primary" data-i18n="btnLogin">Sign in</button>
+      <button id="btnRetry" data-i18n="btnRetry">Retry</button>
+    </div>
+  </div>
+  <main id="chat"></main>
+  <footer>
+    <div class="composer">
+      <textarea id="input" data-i18n-placeholder="inputPlaceholder" placeholder="Ask anything"></textarea>
+      <div class="row">
+        <label class="toggle" data-i18n-title="includePageTitle">
+          <input type="checkbox" id="chkPage" checked /> <span data-i18n="includePageLabel">Include page</span>
+        </label>
+        <button id="btnSend" class="primary" data-i18n="btnSend">Send</button>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

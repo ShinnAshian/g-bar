@@ -1,0 +1,29 @@
+name: Release Extension Zip
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run self-check
+        run: node test.mjs
+      - name: Package sidebar extension
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          (cd sidebar && zip -r "../g-bar-v${VERSION}.zip" . -x "*.DS_Store" "icons/icon.svg")
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "${GITHUB_REF_NAME}" "g-bar-v${VERSION}.zip" \
+            --title "G Bar ${GITHUB_REF_NAME}" \
+            --generate-notes
