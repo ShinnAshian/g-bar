@@ -7,6 +7,7 @@ import {
   isPdfUrl,
   isRemoteExpired,
   isYouTubeVideoUrl,
+  parseYouTubeTimestampLink,
   streamGemini,
   t,
   uploadGeminiFile,
@@ -623,13 +624,54 @@ $("btnSend").addEventListener("click", () => {
   sendPrompt(q, { includePage: $("chkPage").checked });
 });
 
-$("chat").addEventListener("click", (e) => {
+async function seekYouTubeTab(tabId, seconds, fallbackUrl) {
+  try {
+    const results = await chrome.scripting.executeScript({
+      target: { tabId },
+      world: "MAIN",
+      args: [seconds],
+      func: (sec) => {
+        const player = document.getElementById("movie_player");
+        if (player && typeof player.seekTo === "function") {
+          player.seekTo(sec, true);
+          if (typeof player.playVideo === "function") player.playVideo();
+          return true;
+        }
+        const video = document.querySelector("video.html5-main-video") || document.querySelector("video");
+        if (video) {
+          video.currentTime = sec;
+          video.play?.().catch(() => {});
+          return true;
+        }
+        return false;
+      },
+    });
+    if (results?.[0]?.result) return true;
+  } catch {}
+  if (chrome.tabs?.update) {
+    await chrome.tabs.update(tabId, { url: fallbackUrl });
+    return true;
+  }
+  return false;
+}
+
+$("chat").addEventListener("click", async (e) => {
   const a = e.target?.closest?.("a[href]");
   if (!a || !/^https?:\/\//i.test(a.href)) return;
-  if (chrome.tabs?.create) {
-    e.preventDefault();
-    chrome.tabs.create({ url: a.href });
+  if (!chrome.tabs?.create) return;
+  e.preventDefault();
+  if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    const target = parseYouTubeTimestampLink(a.href);
+    if (target && target.seconds != null) {
+      const tab = await getActiveTab().catch(() => null);
+      const current = parseYouTubeTimestampLink(tab?.url || tab?.pendingUrl || "");
+      if (tab?.id != null && current && current.videoId === target.videoId) {
+        const ok = await seekYouTubeTab(tab.id, target.seconds, a.href);
+        if (ok) return;
+      }
+    }
   }
+  chrome.tabs.create({ url: a.href });
 });
 
 let isImeComposing = false;

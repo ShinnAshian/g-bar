@@ -16,6 +16,8 @@ import {
   isRemoteExpired,
   isYouTubeVideoUrl,
   parseGeminiLine,
+  parseYouTubeTime,
+  parseYouTubeTimestampLink,
   resolveGeminiText,
   t,
 } from "./sidebar/gemini-web.js";
@@ -216,6 +218,39 @@ assert.equal(
   resolveGeminiText("Hello http://googleusercontent.com/lmdx_content/orphanToken999 world", null),
   "Hello  world"
 );
+
+// 8b. YouTube timestamp parsing for in-place seek
+assert.equal(parseYouTubeTime("0"), 0);
+assert.equal(parseYouTubeTime("135"), 135);
+assert.equal(parseYouTubeTime("135s"), 135);
+assert.equal(parseYouTubeTime("135.8s"), 135);
+assert.equal(parseYouTubeTime("2m15s"), 135);
+assert.equal(parseYouTubeTime("1h2m15s"), 3735);
+assert.equal(parseYouTubeTime("1h5s"), 3605);
+assert.equal(parseYouTubeTime("02:15"), 135);
+assert.equal(parseYouTubeTime("1:02:15"), 3735);
+assert.equal(parseYouTubeTime("bad"), null);
+assert.deepEqual(
+  parseYouTubeTimestampLink("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=135s"),
+  { videoId: "dQw4w9WgXcQ", seconds: 135 }
+);
+assert.deepEqual(
+  parseYouTubeTimestampLink("https://youtu.be/dQw4w9WgXcQ?t=2m15s"),
+  { videoId: "dQw4w9WgXcQ", seconds: 135 }
+);
+assert.deepEqual(
+  parseYouTubeTimestampLink("https://m.youtube.com/watch?v=dQw4w9WgXcQ#t=0s"),
+  { videoId: "dQw4w9WgXcQ", seconds: 0 }
+);
+assert.deepEqual(
+  parseYouTubeTimestampLink("https://www.youtube.com/live/dQw4w9WgXcQ?start=90"),
+  { videoId: "dQw4w9WgXcQ", seconds: 90 }
+);
+assert.deepEqual(
+  parseYouTubeTimestampLink("https://www.youtube.com/watch?v=dQw4w9WgXcQ"),
+  { videoId: "dQw4w9WgXcQ", seconds: null }
+);
+assert.equal(parseYouTubeTimestampLink("https://example.com/watch?v=dQw4w9WgXcQ&t=10"), null);
 
 // 9. Verify manifest icon files exist and match declared PNG dimensions
 const manifestObj = JSON.parse(manifestSrc);

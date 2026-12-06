@@ -36,6 +36,43 @@ export function isYouTubeVideoUrl(url) {
   return /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?.*v=|shorts\/|live\/)|youtu\.be\/)/i.test(String(url || ""));
 }
 
+export function parseYouTubeTime(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  if (!s) return null;
+  if (/^\d+(?:\.\d+)?s?$/.test(s)) return Math.floor(Number.parseFloat(s));
+  const hms = s.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+  if (hms && (hms[1] || hms[2] || hms[3])) {
+    return (Number(hms[1] || 0) * 3600) + (Number(hms[2] || 0) * 60) + Number(hms[3] || 0);
+  }
+  const colon = s.match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);
+  if (colon) {
+    return (Number(colon[1] || 0) * 3600) + (Number(colon[2]) * 60) + Number(colon[3]);
+  }
+  return null;
+}
+
+export function parseYouTubeTimestampLink(rawUrl) {
+  let u;
+  try { u = new URL(String(rawUrl || "")); } catch { return null; }
+  if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+  const host = u.hostname.toLowerCase().replace(/^(?:www|m|music)\./, "");
+  let videoId = "";
+  if (host === "youtu.be") {
+    videoId = u.pathname.split("/").filter(Boolean)[0] || "";
+  } else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+    const parts = u.pathname.split("/").filter(Boolean);
+    if (parts[0] === "watch") videoId = u.searchParams.get("v") || "";
+    else if (parts[0] === "shorts" || parts[0] === "live" || parts[0] === "embed") videoId = parts[1] || "";
+  }
+  if (!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return null;
+  let timeRaw = u.searchParams.get("t") ?? u.searchParams.get("start") ?? u.searchParams.get("time_continue");
+  if (timeRaw == null && u.hash) {
+    const hm = u.hash.match(/(?:^|[#&])(?:t|start)=([^&]+)/i);
+    if (hm) timeRaw = hm[1];
+  }
+  return { videoId, seconds: parseYouTubeTime(timeRaw) };
+}
+
 export function isPdfUrl(url) {
   return /\.pdf(?:$|[?#])/i.test(String(url || ""));
 }
